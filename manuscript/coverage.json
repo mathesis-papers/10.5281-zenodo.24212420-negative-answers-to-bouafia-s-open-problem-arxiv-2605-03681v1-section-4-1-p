@@ -1,0 +1,31 @@
+{
+  "source_url": "https://arxiv.org/abs/2605.03681v1",
+  "posing_locator": "Section 4.1, page 18, Open problem following Theorem 4",
+  "source_quote": "Does DiversityMaximizingMeasure correctly compute the maximizing-diversity measure of all finite subsets of R^n? Of all finite metric spaces of negative type?",
+  "problem_ids": ["bouafia-diversity-negative-type"],
+  "items": [
+    {"source_item": "Open problem, negative-type part", "status": "Answered: no", "scope": "Exact five-point scaled-Hamming example; Theorem 1"},
+    {"source_item": "Open problem, ordinary Euclidean part", "status": "Answered: no", "scope": "Huntsman's eight coordinates in R^4 scaled by 1/1000; exponential-similarity extension, Theorem 4"},
+    {"source_item": "Proposition 3, page 8; polynomial-time output test, page 18", "status": "Reproved; prior proof Bouafia (2026)", "scope": "Finite symmetric positive-definite optimality criterion"},
+    {"source_item": "Theorem 4, pages 16-17; Corollary 2, page 18", "status": "Prior theorem cited", "scope": "Weighted-tree correctness and exclusion results retain their hypotheses"},
+    {"source_item": "Proposition 10, pages 18-19", "status": "Prior theorem cited", "scope": "Sufficient exclusion condition; no assertion that negative initial weight alone suffices beyond trees"},
+    {"source_item": "Proposition 10 converse observation, page 19", "status": "Not covered", "scope": "The note does not settle the source's numerical observation about the converse"},
+    {"source_item": "Planar experiments, page 18", "status": "Not covered", "scope": "The R^4 example does not decide correctness restricted to R^2"},
+    {"source_item": "Open problem, Section 5, page 21", "status": "Not covered", "scope": "Concentration on leaves of compact R-trees with dense branch points"},
+    {"source_item": "Supports on Euclidean balls, page 2", "status": "Prior result cited: Dajani (2026), Theorem 1.1", "scope": "Continuous balls in dimensions two and three; not a finite-deletion result"},
+    {"source_item": "Huntsman (2026), Appendix G.3, Theorem 4, page 20", "status": "Reproved finite signs and violating marginal; prior counterexample Huntsman (2026)", "scope": "Scale-zero Euclidean distance objective; extended to exponential similarities"},
+    {"source_item": "Huntsman (2026), Appendix G.5-G.12", "status": "Prior results cited; not covered", "scope": "Certified repair algorithms and approximation bounds"},
+    {"source_item": "Roff-Willerton (2026), Theorem 4.11; Huntsman-Thomas-Ukawu (2026), Appendix C.1, equation (4)", "status": "Prior weighting limit cited", "scope": "The bordered-system proof supplies the strict-sign and strict-marginal transfer consequence"},
+    {"source_item": "Kosachev (2026), Appendix A", "status": "Prior related counterexample cited", "scope": "General positive-definite quadratic form with unequal diagonal entries; different matrix class"},
+    {"source_item": "Permanent exclusion beyond trees", "status": "Not asserted in the source; fails at point 3", "scope": "The unique five-point optimizer restores point 3"},
+    {"source_item": "Scale interval, optimal scale-zero limit, small-scale transfer and arbitrary cardinality", "status": "Not posed; proved", "scope": "Written proofs and finite polynomial/rational interval identities"}
+  ],
+  "verification": {
+    "lean_file": "https://github.com/the-omega-institute/trureturing/blob/e277c80d045570daf43bd03b4e313f7ce457b4e2/D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation.lean",
+    "lean_declaration": "D5.S3.Geometry.BouafiaNegativeTypeDiversityDeletionRefutation.result",
+    "lean_scope": "Negation of the universal negative-type correctness assertion, with the fixed five-point metric, genuine inverses at both solves, first nonnegative stop, positive normalization and explicit lower-energy competitor",
+    "exact_finite_checks": "Five-point metric identities, 31 principal minors, both solves, probabilities, energy gap, optimizer, scale-family polynomial identities, and scale-zero Hamming output",
+    "rational_interval_checks": "Eight-point Euclidean square roots and exponentials, positive-definiteness pivots, both solves, violating marginal, strict energy decrease and scale-zero data",
+    "written_proofs": "Square-root embedding, tensor-product positive definiteness, finite optimality criterion, small-scale transfer, Hamming-family inequalities and limit, and arbitrary-cardinality constructions"
+  }
+}

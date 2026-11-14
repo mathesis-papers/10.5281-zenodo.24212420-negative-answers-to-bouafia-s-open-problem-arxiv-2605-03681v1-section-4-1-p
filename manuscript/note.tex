@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{1em}
+\title{\Large Negative answers to Bouafia's Open problem\newline
+(arXiv:2605.03681v1, Section 4.1, p.\ 18):\newline
+a five-point example and an exponential-similarity\newline
+extension of Huntsman (2026)}
+\author{Haobo Ma\thanks{ChronoAI Pte Ltd, Singapore.}\and
+Wenlin Zhang\thanks{National University of Singapore; ChronoAI Pte Ltd, Singapore.}}
+\date{5 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An exponential-similarity extension of Huntsman's (2026, Appendix G.3,
+Theorem 4) distance-objective counterexample, together with an exact
+five-point example, answers both parts of Bouafia's \emph{Open problem}
+in \emph{Magnitude and diversity of trees}, arXiv:2605.03681v1,
+Section 4.1, page 18, negatively.
+Irreversible negative-weight deletion can fail even on eight points in
+$\mathbb R^4$ with ordinary Euclidean distance. Rational outward bounds
+certify this at scale $1/1000$ for Huntsman's integer coordinates.
+The separate five-point scaled-Hamming example has a rational similarity
+matrix and an exact energy decrease; its unique optimizer restores a
+point deleted by the first solve. We also prove small-scale persistence
+and negative-type examples of every cardinality at least five.
+\end{abstract}
+
+\section{The question and the algorithm}
+Bouafia \cite[p.~18, Section~4.1]{bouafia} poses the following
+\emph{Open problem}: ``Does DiversityMaximizingMeasure correctly compute
+the maximizing-diversity measure of all finite subsets of $\mathbb R^n$?
+Of all finite metric spaces of negative type?''
+Theorems~\ref{thm:counterexample} and~\ref{thm:euclidean} give negative
+answers to the second and first questions, respectively. His weighted-tree
+correctness theorem \cite[Theorem~4]{bouafia} retains its stated hypotheses.
+
+For a finite metric space $(X,d)$ let $Z_{ij}=e^{-d(i,j)}$ and
+\[
+ E(p)=p^T Zp,\qquad
+ \Delta_X=\{p\in\R^X:p_i\geq0,\ \textstyle\sum_i p_i=1\}.
+\]
+A diversity-maximizing measure minimizes $E$ on $\Delta_X$
+\cite[pp.~2--3]{bouafia}. Starting with $A=X$, the deletion procedure solves
+$Z_Aw_A=\mathbf1_A$, extends $w_A$ by zero, and, whenever there is a negative
+coordinate, replaces $A$ by $\{i:w_i>0\}$. At the first nonnegative solve it
+returns $p=w/(\sum_iw_i)$.
+Here and below the stopping condition is $w\geq0$, as in the proof of
+Bouafia's Theorem~4; line~8 of the printed Algorithm~1 instead displays
+$w\not\geq0$ \cite[p.~16]{bouafia}.
+
+Repeated positive-weight restriction for the exponential kernel already
+appears in Huntsman \cite[Appendix~A, p.~10]{erosion}, where the stated
+optimality conclusion concerns the surviving subset. The general
+subset-maximization theorem of Leinster and Meckes
+\cite[Theorem~7.1 and Proposition~10.3]{lm} does not license permanent
+exclusion of initially negative coordinates.
+Huntsman \cite[version~3, 7 August 2026, Appendix~G.3, Theorem~4]{huntsman}
+exhibits failure of simultaneous deletion for maximizing $p^TDp$, using
+eight Euclidean points. Bouafia already credits the earlier peeling
+algorithm \cite[p.~16]{bouafia}. Huntsman's revised distance-objective
+counterexample supplies the coordinates in Section~\ref{sec:euclidean};
+the extension there concerns $e^{-tD}$, rather than $D$.
+Proposition~\ref{prop:transfer} proves the link between the two objectives.
+The convergence of exponential weightings to normalized distance
+weightings is prior work of Roff and Willerton
+\cite[Section~4.2, Theorem~4.11]{rw}; the same formula appears in
+Huntsman, Thomas and Ukawu \cite[Appendix~C.1, equation~(4)]{scalable}.
+Our transfer argument draws the strict-sign and strict-marginal consequence
+and the finite example specifies a positive scale.
+Later corrections in Huntsman \cite[Section~3, footnote~1]{neighborhoods}
+and \cite[Section~7.1]{quality} concern the distance objective and refer
+back to the repaired peeling analysis.
+
+\section{An exact counterexample}
+Index the points by $0,1,2,3,4$ and set
+\[
+\begin{split}
+ b_0&=(0,0,0,0,0),\qquad b_1=(1,1,0,0,1),\\
+ b_2&=(0,0,1,0,1),\qquad b_3=(0,1,0,1,1),\\
+ b_4&=(0,0,1,1,1).
+\end{split}
+\]
+Their Hamming-distance matrix is
+\begin{equation}\label{eq:H}
+ H=\begin{pmatrix}
+ 0&3&2&3&3\\3&0&3&2&4\\2&3&0&3&1\\3&2&3&0&2\\3&4&1&2&0
+ \end{pmatrix}.
+\end{equation}
+Put $c=\log(20/19)>0$, $d(i,j)=cH_{ij}$ and $q=19/20$.
+Thus $Z_{ij}=q^{H_{ij}}$.
+
+\begin{theorem}\label{thm:counterexample}
+The metric $d$ is of negative type, and all nonempty principal submatrices
+of $Z$ are positive definite. The deletion procedure stops after two solves
+with
+\begin{equation}\label{eq:p}
+ p=\frac1{61601}(15961,22820,0,0,22820)^T.
+\end{equation}
+Nevertheless, for
+\begin{equation}\label{eq:competitor}
+ p'=\frac{999}{1000}p+\frac1{1000}e_3
+ =\frac1{61601000}(15945039,22797180,0,61601,22797180)^T
+\end{equation}
+one has
+\begin{equation}\label{eq:gap}
+ E(p)-E(p')=\frac{1707687919}{246404000000000}>0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since the binary vectors are distinct, scaled Hamming distance is a
+metric. For binary coordinates, Hamming distance equals squared Euclidean
+distance. Consequently the map $i\mapsto\sqrt c\,b_i\in\R^5$ satisfies
+\[
+ \|\sqrt c\,b_i-\sqrt c\,b_j\|_2=\sqrt{cH_{ij}}=\sqrt{d(i,j)},
+\]
+which is exactly Bouafia's definition of negative type
+\cite[p.~4, Section~2.2]{bouafia}.
+
+On all $32$ binary vectors of length $5$, the matrix with entries
+$q^{H_{ij}}$ is the tensor product of five copies of
+$\left(\begin{smallmatrix}1&q\\q&1\end{smallmatrix}\right)$.
+Each factor has eigenvalues $1+q$ and $1-q$, both positive. Their tensor
+product is positive definite. Restricting its quadratic form to any
+nonempty subset of the binary vectors proves the asserted positive
+definiteness, and hence invertibility, of every $Z_A$ used here.
+
+Direct multiplication gives $Zw^{(0)}=\mathbf1$ for
+\begin{equation}\label{eq:w0}
+ w^{(0)}=\frac1{558104619267}
+ \begin{pmatrix}
+ 188194292000\\254397360000\\-101751788000\\-21051416000\\305206400000
+ \end{pmatrix}.
+\end{equation}
+Uniqueness of the solve identifies this with the initial weighting.
+Its signs are $(+,+,-,-,+)$, so the retained set is $A=\{0,1,4\}$.
+On this set, again by direct multiplication, the unique solution extended
+by zero is
+\begin{equation}\label{eq:w1}
+ w^{(1)}=\frac1{11018319}(3192200,4564000,0,0,4564000)^T.
+\end{equation}
+Indeed $Z_A$ has diagonal $1$ and upper off-diagonal entries
+$q^3,q^3,q^4$ in the order $0,1,4$; multiplying by the displayed entries
+gives three ones. This is the first nonnegative solve, with positive mass
+$12320200/11018319$, and its normalization is \eqref{eq:p}.
+
+For completeness, the energy comparison can be checked without an
+optimization solver. Because $Zp=\mathbf1/(\sum_iw_i^{(1)})$ on the support,
+\[
+ C:=E(p)=\frac{11018319}{12320200},\qquad
+ (Zp)_3=\frac{q^3(15961)+q^2(45640)}{61601}
+        =\frac{438997299}{492808000}.
+\]
+Thus $\delta:=C-(Zp)_3=1735461/492808000>0$. Since $Z_{33}=1$,
+bilinear expansion gives, for every $\varepsilon$,
+\begin{equation}\label{eq:expansion}
+ E\bigl((1-\varepsilon)p+\varepsilon e_3\bigr)
+ =C-2\varepsilon\delta+
+   \varepsilon^2(1-C+2\delta).
+\end{equation}
+At $\varepsilon=1/1000$ this is \eqref{eq:gap}.
+Both $p$ and $p'$ are nonnegative and sum to one, so the strict decrease
+is between feasible probabilities. Therefore the returned $p$ is not
+diversity-maximizing.
+\end{proof}
+
+\section{The missing optimality condition}
+The example separates nonnegativity on the surviving support from the
+inequalities required at deleted points. The following criterion is the
+finite positive-definite case of Bouafia's Proposition~3.
+
+\begin{proposition}\label{prop:kkt}
+Let $Z$ be symmetric positive definite and $p\in\Delta_X$. Then $p$
+minimizes $E$ if and only if
+\[
+ (Zp)_i=E(p)\quad\text{when }p_i>0,
+ \qquad (Zp)_j\geq E(p)\quad\text{for all }j.
+\]
+\end{proposition}
+\begin{proof}
+If $p$ minimizes $E$, the feasible direction $e_j-p$ has nonnegative
+one-sided derivative, giving $(Zp)_j\geq E(p)$ for every $j$.
+The weighted average of these quantities with weights $p_j$ is $E(p)$,
+so equality holds wherever $p_j>0$.
+Conversely, for $r\in\Delta_X$, the displayed conditions imply
+$(r-p)^TZp\geq0$. The identity
+\[
+ E(r)-E(p)=2(r-p)^TZp+(r-p)^TZ(r-p)\geq0
+\]
+proves sufficiency, with strict inequality for $r\ne p$.
+\end{proof}
+
+Here index $3$ violates this condition by the exact amount $\delta$ above,
+although its weight was negative in the initial solve.
+
+\begin{corollary}\label{cor:optimizer}
+For the five-point example the unique diversity-maximizing probability is
+\[
+ p_* = \frac1{1290598}(333299,456400,0,44499,456400)^T,
+ \qquad E(p_*)=\frac{9232505841}{10324784000}.
+\]
+In particular, index $3$, whose initial weight is negative, has strictly
+positive mass in the unique optimum.
+\end{corollary}
+\begin{proof}
+Direct rational multiplication gives
+\[
+ Zp_*-E(p_*)\mathbf1
+ =\left(0,0,\frac{3910959}{516239200},0,0\right)^T.
+\]
+The entries of $p_*$ are nonnegative and sum to one. Apply
+Proposition~\ref{prop:kkt}, including its strict uniqueness conclusion.
+\end{proof}
+
+This invalidates a permanent-exclusion rule for general negative-type
+metrics; that rule is not asserted in the source beyond its tree setting.
+Bouafia's tree-specific Corollary~2 and the stronger sufficient exclusion
+condition in his Proposition~10 remain intact.
+Related permanent-deletion failure for a general positive-definite
+quadratic form is exhibited by Kosachev \cite[Appendix~A]{kosachev};
+that example has unequal diagonal entries and is not an exponential
+similarity matrix of a metric.
+
+\section{The Euclidean question: an extension of Huntsman}
+\label{sec:euclidean}
+Use the following coordinates from Huntsman
+\cite[Appendix~G.3, Theorem~4]{huntsman}, now indexed $0,\ldots,7$:
+\[
+\begin{array}{c|rrrr}
+ i&\multicolumn{4}{c}{a_i}\\\hline
+ 0&-1&-1&1&2\\
+ 1&1&0&2&1\\
+ 2&-2&0&1&1\\
+ 3&-2&0&2&-3\\
+ 4&1&-2&-2&-1\\
+ 5&-1&0&-2&0\\
+ 6&0&1&0&1\\
+ 7&-1&-2&1&0
+\end{array}
+\qquad D_{ij}=\|a_i-a_j\|_2.
+\]
+
+\begin{theorem}\label{thm:euclidean}
+Let $X=\{a_i/1000:0\leq i\leq7\}\subset\mathbb R^4$ with ordinary
+Euclidean distance, and $Z_{ij}=\exp(-D_{ij}/1000)$.
+Every nonempty principal submatrix of $Z$ is positive definite.
+Deletion removes exactly indices $6,7$ at its first step and stops at
+the second solve, with probability $p$ supported on $\{0,\ldots,5\}$.
+For $p'=(999/1000)p+(1/1000)e_6$,
+\[
+ \frac{57}{10^9}< E(p)-E(p') <\frac{59}{10^9}.
+\]
+Thus the Euclidean part of Bouafia's Open problem has answer no.
+\end{theorem}
+\begin{proof}
+All numbers in the following table are strict rational enclosures of
+the solutions of $Zw^{(0)}=\mathbf1$ and
+$Z_{\{0,\ldots,5\}}w^{(1)}=\mathbf1$, respectively.
+The verification of their bounds is described immediately below.
+\begin{center}\small
+\begin{tabular}{@{}c cc@{}}
+\toprule
+Index & Initial weighting & Second weighting\\\midrule
+0 & $(0.18,0.20)$ & $(0.15,0.16)$\\
+1 & $(0.17,0.19)$ & $(0.16,0.18)$\\
+2 & $(0.03,0.04)$ & $(0.01,0.02)$\\
+3 & $(0.32,0.34)$ & $(0.30,0.32)$\\
+4 & $(0.27,0.29)$ & $(0.25,0.26)$\\
+5 & $(0.10,0.12)$ & $(0.10,0.12)$\\
+6 & $(-0.003,-0.001)$ & $0$\\
+7 & $(-0.105,-0.100)$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+The signs fix both steps and show that the normalization mass is positive.
+For the normalized second weighting, the same rational bounds give
+\[
+ 0.996<E(p)<0.997,\qquad
+ 0.00003082< E(p)-(Zp)_6 <0.00003084.
+\]
+Substitute $\varepsilon=1/1000$ in the bilinear identity
+\eqref{eq:expansion}, with $3$ replaced by $6$. Its energy decrease is
+at least
+$2(10^{-3})(0.00003082)-10^{-6}(0.004+2(0.00003084))
+>57\cdot10^{-9}$, and is at most
+$2(10^{-3})(0.00003084)-10^{-6}(0.003+2(0.00003082))
+<59\cdot10^{-9}$.
+
+Here is an integer-arithmetic specification of the finite bounds.
+Every interval endpoint has denominator $S=2^{160}$, with each arithmetic
+operation rounded outward. If $N=\sum_k(a_{ik}-a_{jk})^2$, let
+$m=\lfloor\sqrt{NS^2}\rfloor$; then $D_{ij}\in[m/S,(m+1)/S]$,
+with an exact endpoint when $NS^2=m^2$.
+For $0\leq x<1$, the alternating sums
+\[
+ T_{21}(x)\leq e^{-x}\leq T_{20}(x),\qquad
+ T_r(x)=\sum_{k=0}^r\frac{(-x)^k}{k!},
+\]
+give lower and upper bounds at the upper and lower input endpoints.
+All arguments here are less than $0.01$. Interval Gaussian elimination
+followed by back substitution encloses both unique solutions.
+For positive definiteness, symmetric Schur elimination on the full
+$8\times8$ matrix gives eight strictly positive pivot intervals.
+Inductively, positive pivots and positive-definite Schur complements
+give positive definiteness; every principal submatrix inherits it.
+The supplied \texttt{euclidean\_checks.py} implements these formulas with
+integer endpoints and rational Taylor sums and checks each strict bound
+in the table. It also checks the energy decrease directly. Thus every
+finite premise in the argument is enclosed with rational arithmetic.
+\end{proof}
+
+\begin{proposition}\label{prop:transfer}
+Let $D$ be a finite symmetric distance matrix strictly negative definite
+on $\mathbf1^\perp$. Suppose deletion using the stationary solves for
+$p^TDp$ has no zero coordinates in any active solve, stops at a positive
+probability $u$, and has $(Du)_j>u^TDu$ at a deleted index $j$.
+Then deletion for $Z(t)_{ij}=e^{-tD_{ij}}$ is suboptimal for every
+sufficiently small $t>0$, with the same sequence of active sets.
+\end{proposition}
+\begin{proof}
+Put $B(t)=(\mathbf1\mathbf1^T-Z(t))/t$ for $t>0$ and $B(0)=D$.
+Entrywise Taylor expansion makes $B$ continuous at zero.
+On each active set $A$, solve
+\[
+ \begin{pmatrix}B_A(t)&-\mathbf1\\\mathbf1^T&0\end{pmatrix}
+ \begin{pmatrix}u_A(t)\\c_A(t)\end{pmatrix}
+ =\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+The bordered matrix at zero is invertible: a null vector $(v,\lambda)$
+has $\mathbf1^Tv=0$ and $v^TD_Av=0$, whence $v=0$, then $\lambda=0$.
+Its solution is continuous, and
+$Z_A(t)u_A(t)=(1-tc_A(t))\mathbf1$.
+For small positive $t$, $1-tc_A(t)>0$; hence the actual weighting is
+$u_A(t)/(1-tc_A(t))$. To see its inverse exists, strict negativity of
+$B_A(t)$ on $\mathbf1^\perp$ persists by compactness of the unit sphere.
+Write an arbitrary vector as $s u_A(t)+v$ with $\mathbf1^Tv=0$.
+Its $Z_A(t)$ quadratic form is
+$s^2(1-tc_A(t))-t v^TB_A(t)v>0$ unless the vector is zero.
+There are finitely many active sets in the trajectory, so their strict
+signs persist simultaneously. At the terminal set,
+\[
+ E_t(u(t))-(Z(t)u(t))_j
+ =t\bigl((B(t)u(t))_j-c_A(t)\bigr)>0
+\]
+for small $t$, by the assumed strict gap at zero. The direction
+$e_j-u(t)$ therefore decreases energy.
+\end{proof}
+
+\begin{corollary}\label{cor:smallscale}
+Huntsman's eight Euclidean points give a counterexample to
+exponential-similarity deletion at every sufficiently small positive scale.
+\end{corollary}
+\begin{proof}
+For these coordinates, rational intervals verify that
+$C_{ij}=D_{i7}+D_{7j}-D_{ij}$, $0\leq i,j<7$, has seven positive
+Schur pivots. For $v\in\mathbf1^\perp$, writing
+$v=\sum_{i<7}v_i(e_i-e_7)$ gives $v^TDv=-v_{<7}^TCv_{<7}<0$.
+The initial stationary solution has positive entries at $0,\ldots,5$
+and negative entries at $6,7$. The next solution is strictly positive
+on $0,\ldots,5$, has value in $(3.7026,3.7027)$, and satisfies
+$(Du)_6-u^TDu\in(0.03024,0.03025)$.
+These are the scale-zero bounds in \texttt{euclidean\_checks.py}; apply
+Proposition~\ref{prop:transfer}.
+\end{proof}
+
+\section{Further consequences and coverage}
+\begin{corollary}\label{cor:family}
+For the five binary points in \eqref{eq:H}, deletion is suboptimal at
+every scale $0<c\leq\log(20/19)$. Nevertheless, its scale-zero
+distance-objective limit is optimal.
+\end{corollary}
+\begin{proof}
+Put $q=e^{-c}$, so $19/20\leq q<1$, and set
+\[
+ K=2q^8+2q^6-3q^4-3q^2-1,\qquad B=1+q^2+2q^4.
+\]
+The initial weighting is $(N_0,\ldots,N_4)/((1+q)K)$, where
+\[
+\begin{split}
+N_0&=(1+q)(q^5-q^4+2q^3-2q^2-1),\\
+N_1&=(q^2+q+1)(q^3-q^2-1),\\
+N_2&=(q^2+1)(q^4+2q^3-q^2-1),\\
+N_3&=2q^6+2q^4-q^2-q-1,\\
+N_4&=-(q^2-q+1)(2q^2+q+1).
+\end{split}
+\]
+These solve identities follow by multiplying by $(q^{H_{ij}})$ and
+clearing denominators. The identity
+$K=-2q^2-1+q^2(q^2-1)(2q^4+4q^2+1)$ shows $K<0$.
+The numerators $N_0,N_1,N_4$ are negative.
+The polynomials $P=q^4+2q^3-q^2-1$ and $Q=N_3$ are positive at
+$19/20$ and increasing thereafter: $P'=2q(2q^2+3q-1)>0$, and
+$Q'\geq12(9/10)^5+8(9/10)^3-3>0$ on this interval.
+Thus the initial signs remain $(+,+,-,-,+)$.
+The second weighting is
+\[
+ v=\frac{(1+q+q^2-q^3,\ 1+q+q^2,\ 0,\ 0,\ 1+q+q^2)}{(1+q)B},
+\]
+positive on $\{0,1,4\}$, and direct multiplication gives
+\[
+ (Zv)_3-1=-\frac{(1-q)^2(1+q)(1+q+q^2)}{B}<0.
+\]
+Normalization preserves this marginal violation, so a small transfer to
+index $3$ decreases energy by \eqref{eq:expansion}.
+All polynomial identities and endpoint signs are checked by
+\texttt{verify.py} using rational polynomial coefficients.
+
+For the limiting objective $r^THr$, deletion returns
+\[
+ p_0=(1/4,3/8,0,0,3/8),\qquad
+ Hp_0=(9/4,9/4,2,9/4,9/4).
+\]
+For any zero-sum vector $z$,
+$z^THz=-2\|\sum_i z_i b_i\|_2^2\leq0$.
+Expanding $(r-p_0+p_0)^TH(r-p_0+p_0)$ and using
+$Hp_0\leq(9/4)\mathbf1$ proves $r^THr\leq p_0^THp_0$ for every
+probability $r$. Finally the displayed formula for $v/\sum_i v_i$
+tends to $p_0$ as $q\uparrow1$.
+\end{proof}
+Thus the strict marginal gap in Proposition~\ref{prop:transfer} is
+essential to that transfer argument: the limiting Hamming output is
+optimal even though all sufficiently small positive scales fail.
+
+\begin{corollary}\label{cor:robust}
+The five-point scaled-Hamming failure persists on an open interval of
+positive scales containing $\log(20/19)$. For every integer $n\geq5$,
+some $n$-point negative-type metric has suboptimal deletion output.
+For every $n\geq8$, such an example can be chosen with ordinary Euclidean
+distance in $\mathbb R^{n-4}$.
+\end{corollary}
+\begin{proof}
+For $Z_{ij}(c)=e^{-cH_{ij}}$, positive definiteness holds for all $c>0$
+by the tensor-product argument. The strict initial signs, terminal signs
+and marginal deficit at the specified scale persist by continuity of
+matrix inversion; this proves the first assertion.
+For the second, retain the original five binary vectors and append
+$n-5$ disjoint blocks of $L$ coordinates. Original points are zero on
+those blocks; each new point has ones on its own block and zero elsewhere,
+including on the first five coordinates. Use $\log(20/19)$ times Hamming
+distance. As $L\to\infty$, the similarity matrix tends to
+$\operatorname{diag}(Z,I_{n-5})$. At this limit the first two solves are
+$(w^{(0)},\mathbf1)$ and $(w^{(1)},\mathbf1)$, so their signs are strict
+on every active coordinate. The terminal marginal deficit at index $3$
+is the original deficit multiplied by
+$\sum_i w_i^{(1)}/(\sum_iw_i^{(1)}+n-5)>0$.
+For sufficiently large finite $L$ these strict facts persist.
+The binary embedding proves negative type, and the tensor argument proves
+positive definiteness for each finite $L$.
+For the Euclidean assertion, embed Theorem~\ref{thm:euclidean}'s eight
+points in the first four coordinates and append $R e_j$ in $n-8$ new
+orthogonal coordinate directions. As $R\to\infty$, their similarity
+matrices tend to $\operatorname{diag}(Z,I_{n-8})$.
+The same strict-sign and positive-deficit calculation applies.
+Positive definiteness persists for large finite $R$ by continuity of
+the smallest eigenvalue of this positive-definite limit.
+\end{proof}
+
+\paragraph{Coverage.}
+\small
+\begin{longtable}{@{}p{.44\linewidth}p{.50\linewidth}@{}}
+\toprule
+Source item & Coverage\\
+\midrule
+Bouafia, Section~4.1, p.~18, Open problem: negative type
+& Answered: no; Theorem~\ref{thm:counterexample}.\\
+Same Open problem: ordinary Euclidean distance
+& Answered: no; Theorem~\ref{thm:euclidean}, extending Huntsman (2026).\\
+Same page: polynomial-time output test; Proposition~3, p.~8
+& Reproved; prior proof Bouafia (2026), in the finite positive-definite case
+(Proposition~\ref{prop:kkt}).\\
+Theorem~4, pp.~16--17; Corollary~2 and Proposition~10, pp.~18--19
+& Prior tree theorem and sufficient exclusion results cited; their hypotheses retained.\\
+Page~19: observation about the converse of Proposition~10
+& Not covered.\\
+Page~18: numerical observations in $\mathbb R^2$
+& Not covered by the $\mathbb R^4$ example.\\
+Section~5, p.~21: dense-branch compact $\mathbb R$-tree Open problem
+& Not covered; the finite examples do not address concentration on leaves.\\
+Page~2: supports on Euclidean balls
+& Prior result cited: Dajani (2026), Theorem~1.1 \cite{dajani},
+in dimensions two and three; a continuous support problem.\\
+Huntsman, Appendix~G.3, Theorem~4, p.~20
+& Reproved finite signs and violating marginal; prior counterexample Huntsman (2026).
+Extended to $e^{-tD}$ in Section~\ref{sec:euclidean}.\\
+Huntsman, Appendix~G.5--G.12: certified repair and bounds
+& Prior results cited; repair analysis not covered here.\\
+Roff--Willerton, Theorem~4.11; Huntsman--Thomas--Ukawu, equation~(4)
+& Prior weighting limit cited; the bordered-system proof also establishes
+the needed convergence.\\
+Permanent exclusion beyond trees
+& Not asserted in the source; fails at index $3$
+(Corollary~\ref{cor:optimizer}).\\
+Scale interval and limit, arbitrary cardinality and small-scale transfer
+& Not posed; proved in Proposition~\ref{prop:transfer} and
+Corollaries~\ref{cor:smallscale}--\ref{cor:robust}.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\paragraph{Verification and data.}
+The accompanying \texttt{verify.py} checks the five-point data with exact
+rationals: the Hamming identities, all $31$ nonempty principal minors,
+both solves, stopping support, the probabilities, \eqref{eq:gap}, and the
+unique optimizer's marginal equalities and inequality. It also invokes
+\texttt{euclidean\_checks.py} for the outward rational bounds supporting
+Theorem~\ref{thm:euclidean} and Corollary~\ref{cor:smallscale}.
+The embeddings, tensor-product positive definiteness, optimality criterion,
+transfer proposition and continuity corollaries have written proofs above.
+In the pinned
+\href{https://github.com/the-omega-institute/trureturing/blob/e277c80d045570daf43bd03b4e313f7ce457b4e2/D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation.lean}{Lean source},
+the declaration \texttt{result} proves the negation of \texttt{claim},
+the universal negative-type correctness statement, with the fixed five-point
+witness, genuine inverses at both solves, the first nonnegative stop and
+the explicit lower-energy competitor. This declaration concerns
+Theorem~\ref{thm:counterexample}; the optimizer formula, Euclidean example,
+transfer and cardinality results are supported by the written proofs and
+finite bounds just specified.
+
+\begin{thebibliography}{99}
+\bibitem{bouafia}
+P.~Bouafia, \emph{Magnitude and diversity of trees},
+arXiv:2605.03681v1, 5 May 2026.
+\href{https://arxiv.org/abs/2605.03681v1}{arXiv:2605.03681v1}.
+
+\bibitem{huntsman}
+S.~Huntsman, \emph{Peeling metric spaces of strict negative type},
+arXiv:2509.19565v3, 7 August 2026, Appendix~G.
+\href{https://arxiv.org/abs/2509.19565v3}{arXiv:2509.19565v3}.
+
+\bibitem{erosion}
+S.~Huntsman, \emph{Diversity enhancement via magnitude},
+arXiv:2201.10037v1, 25 January 2022, Appendix~A.
+\href{https://arxiv.org/abs/2201.10037v1}{arXiv:2201.10037v1}.
+
+\bibitem{lm}
+T.~Leinster and M.~W.~Meckes, \emph{Maximizing diversity in biology and beyond},
+arXiv:1512.06314v1, 20 December 2015; published in
+\emph{Entropy} \textbf{18}(3), 88 (2016).
+\href{https://arxiv.org/abs/1512.06314v1}{arXiv:1512.06314v1}.
+
+\bibitem{rw}
+E.~Roff and S.~Willerton, \emph{The microscopic weighting on a metric space},
+arXiv:2607.05349v1, 6 July 2026, Theorem~4.11.
+\href{https://arxiv.org/abs/2607.05349v1}{arXiv:2607.05349v1}.
+
+\bibitem{scalable}
+S.~Huntsman, J.~B.~Thomas and C.~Ukawu,
+\emph{Scalably computing metric magnitude},
+arXiv:2607.23354v1, 25 July 2026, Appendix~C.1.
+\href{https://arxiv.org/abs/2607.23354v1}{arXiv:2607.23354v1}.
+
+\bibitem{neighborhoods}
+S.~Huntsman, \emph{Peel neighborhoods},
+arXiv:2603.26645v3, 14 August 2026, Section~3, footnote~1.
+\href{https://arxiv.org/abs/2603.26645v3}{arXiv:2603.26645v3}.
+
+\bibitem{quality}
+S.~Huntsman, \emph{Quality-diversity in dissimilarity spaces},
+arXiv:2211.12337v4, 3 September 2026, Sections~7.1--7.2.
+\href{https://arxiv.org/abs/2211.12337v4}{arXiv:2211.12337v4}.
+
+\bibitem{kosachev}
+A.~Kosachev, \emph{Minimum-coordinate elimination on a simplex:
+polynomial first-step safety and coNP-complete correctness},
+arXiv:2610.33908v1, 24 October 2026, Appendix~A.
+\href{https://arxiv.org/abs/2610.33908v1}{arXiv:2610.33908v1}.
+
+\bibitem{dajani}
+A.~Dajani, \emph{Maximum diversity and support transitions on disks and
+three-dimensional balls}, arXiv:2610.38031v1, 27 October 2026, Theorem~1.1.
+\href{https://arxiv.org/abs/2610.38031v1}{arXiv:2610.38031v1}.
+\end{thebibliography}
+
+\medskip\noindent\small
+\textcopyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
