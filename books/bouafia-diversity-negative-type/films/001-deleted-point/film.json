@@ -1,0 +1,29 @@
+{
+  "id": "001-deleted-point",
+  "title": "Can a deleted point come back?",
+  "title_zh": "被删掉的点，还能回来吗？",
+  "summary": "A five-point binary example explains why permanent deletion can miss a lower average similarity. From Haobo Ma and Wenlin Zhang, version 2 (2026), with Bouafia’s question and Huntsman’s earlier construction credited.",
+  "summary_zh": "用五个二进制点解释：永久删除为何会错过平均相似度更低的分布。依据Haobo Ma 与 Wenlin Zhang 2026 年论文第 2 版，保留 Bouafia 的问题与 Huntsman 既有构型的归属。",
+  "subject": "https://mathesis-omega-research.apps.chrono-ai.fun/papers/bouafia-diversity-negative-type?version=2",
+  "publication_basis": "pinned",
+  "duration": "2:33",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · binary distances, deletion and probability transfer",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation.result"
+  ],
+  "outputs": {
+    "narrated_720p": "bouafia-diversity-negative-type_001_720p_narrated.mp4",
+    "cover": "bouafia-diversity-negative-type_001_cover.jpg"
+  },
+  "released": "2026-11-15"
+}

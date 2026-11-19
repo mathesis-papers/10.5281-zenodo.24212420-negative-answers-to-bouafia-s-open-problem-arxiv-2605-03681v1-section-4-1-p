@@ -29,3 +29,44 @@ Haobo Ma, Wenlin Zhang (2026). Negative answers to Bouafia's Open problem (arXiv
 ## Contributions
 
 Original authors are listed above. Formalization contributors and attribution are retained in `formalization/nodes.json`; repository pull requests do not confer verification or credit. Submit formalization attempts through the Mathesis attempt path described in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<!-- Mathesis generated repository guide; refresh with paper.py front. -->
+
+## Reading and materials
+
+[Paper site](https://papers.trureturing.org/bouafia-diversity-negative-type/) · [Frozen PDF](paper.pdf) · [Citation](CITATION.cff)
+
+[中文阅读](https://papers.trureturing.org/bouafia-diversity-negative-type/bouafia-diversity-negative-type/zh/) · [Read in English](https://papers.trureturing.org/bouafia-diversity-negative-type/bouafia-diversity-negative-type/en/)
+
+[Slides](https://papers.trureturing.org/bouafia-diversity-negative-type/bouafia-diversity-negative-type/slides/) ([sources](books/bouafia-diversity-negative-type/slides/)) · [Videos](https://papers.trureturing.org/bouafia-diversity-negative-type/bouafia-diversity-negative-type/films/) ([sources](books/bouafia-diversity-negative-type/films/))
+
+These are publication routes; available built materials are inventoried in [mathesis-materials.json](https://papers.trureturing.org/bouafia-diversity-negative-type/mathesis-materials.json).
+
+## Book and formalization
+
+Catalog formalization status above is separate from the statement comparisons below. A nearby declaration does not verify the complete written result.
+
+| Book result | Comparison with formal base | Compared declaration |
+|---|---|---|
+| `five-point` | variant | `D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation.result` |
+| `optimality` | none | — |
+| `optimizer` | none | — |
+| `euclidean` | none | — |
+| `transfer` | none | — |
+| `smallscale` | none | — |
+| `scale-family` | none | — |
+| `robustness` | none | — |
+| `universal-refutation` | same | `D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation.result` |
+
+Book stage: **complete**; 0 pending claims. [Statement comparisons](.mathesis/REVIEW.md).
+
+## Repository map
+
+| Zone | Location |
+|---|---|
+| Paper record | `paper.json`, `CITATION.cff`, `paper.pdf`, `manuscript/`, `formalization/nodes.json`, `LICENSES/`, `.mathesis/` |
+| Content | `books/bouafia-diversity-negative-type/`: Chinese/English text, figures, visualizations, videos, slides, assets |
+| Machinery | Upstream and layer managed paths; update with `tbook template update` |
+| Repository front | This README, changelog, contribution guide, licence, project/site/pin configuration, `template.d/` |
+
+See [the enforced layout](docs/layer-mathesis/LAYOUT.md). Preparation run records and built outputs stay outside the committed tree.

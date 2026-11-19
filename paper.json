@@ -10,7 +10,8 @@
     "source": {
       "bytes": 122736,
       "matches_public": true,
-      "path": "source.archive",
+      "original_path": "manuscript/original-source.archive",
+      "path": "manuscript/",
       "public_sha256": "9d497ce78b9b00a1fd94d95b5ce5f312b9075298be6dfa034411e03c7104d907",
       "sha256": "9d497ce78b9b00a1fd94d95b5ce5f312b9075298be6dfa034411e03c7104d907"
     }

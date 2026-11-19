@@ -1,0 +1,12 @@
+kind = "academic"
+editions = ["zh", "en"]
+aspect = "4:3"
+structure_colour = "#0e2c8e"
+short_author = "H. Ma, W. Zhang"
+short_title = "Deletion and diversity"
+navigation_symbols = false
+date = "2026-11-15"
+
+[title]
+zh = "删除与多样性：反例中的最优性"
+en = "Deletion and diversity: a counterexample"

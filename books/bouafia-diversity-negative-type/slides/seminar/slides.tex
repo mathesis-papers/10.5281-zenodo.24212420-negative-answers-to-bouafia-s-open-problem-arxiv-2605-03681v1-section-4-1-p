@@ -1,0 +1,231 @@
+\documentclass{beamer}
+\input{tbook-deck}
+\title{删除与多样性：反例中的最优性}
+\author{Haobo Ma\inst{1} \and Wenlin Zhang\inst{1,2}}
+\institute{\inst{1} Chrono AI, Singapore\\\inst{2} National University of Singapore, Singapore}
+\date{2026-11-15}
+\begin{document}
+% Manuscript: Title and exact version 2
+\begin{frame}
+\titlepage
+\note{本报告讲解 Ma 与 Zhang 第 2 版论文，保留 Bouafia 原问题与 Huntsman 先前工作的归属。}
+\end{frame}
+% Manuscript: Overview
+\begin{frame}{路线}
+\tableofcontents
+\note{从选择比例开始，再看算法为什么漏掉一个改善方向。}
+\end{frame}
+\section{问题与算法}
+% Manuscript: Section 1
+\begin{frame}{选择比例，而不只是选点}
+五首歌的播放比例满足 $p_i\geq0$，$\sum_i p_i=1$。
+\begin{itemize}
+\item 两首相似的歌同时占很大比例，会有重复感。
+\item 用距离 $d(i,j)$ 定义相似度 $Z_{ij}=e^{-d(i,j)}$。
+\item 两次独立选择的平均相似度为
+\end{itemize}
+\[E(p)=\sum_{i,j}p_iZ_{ij}p_j=p^TZp.\]
+多样性最大化等价于最小化 $E(p)$。
+\note{播放清单只是动机；实际对象必须满足度量公理。概率 $p_ip_j$ 解释二次式的来源。}
+\end{frame}
+% Manuscript: Section 1
+\begin{frame}{一个合理的捷径？}
+从所有点组成的集合 $A$ 开始。
+\begin{enumerate}
+\item 解 $Z_Aw=\mathbf1$，集合外补零。
+\item 若有负权重，只保留严格正权重的点。
+\item 第一次所有权重非负时，返回 $p=w/\sum_iw_i$。
+\end{enumerate}
+\begin{block}{Bouafia 的问题（2026，第 4.1 节，第 18 页）}
+对所有有限负型空间都正确吗？对普通欧氏点集呢？
+\end{block}
+\note{停止条件为 $w\geq0$，沿用 Bouafia 定理 4 的证明。树情形的正确性不受影响。}
+\end{frame}
+\section{五点反例}
+% Manuscript: Section 2
+\begin{frame}{二进制给出可精确计算的例子}
+\[
+\begin{array}{c|ccccc}
+0&0&0&0&0&0\\1&1&1&0&0&1\\2&0&0&1&0&1\\3&0&1&0&1&1\\4&0&0&1&1&1
+\end{array}
+\]
+$H_{ij}$ 数不同的位。取 $c=\log(20/19)$，$q=19/20$：
+\[d(i,j)=cH_{ij},\qquad Z_{ij}=q^{H_{ij}}.\]
+相似度全是有理数；无须浮点近似。
+\note{请比较第 2、4 号点，它们只有一位不同。编号从零开始。}
+\end{frame}
+% Manuscript: Section 2
+\begin{frame}{负型与可逆性从何而来？}
+二进制坐标满足 $H_{ij}=\|b_i-b_j\|_2^2$。
+\[\|\sqrt c\,b_i-\sqrt c\,b_j\|_2=\sqrt{d(i,j)}.\]
+这就是负型：平方根度量可以欧氏等距嵌入。
+\begin{block}{原论文的正定性论证}
+全部 $32$ 个字符串的相似度矩阵是五个
+$\left(\begin{smallmatrix}1&q\\q&1\end{smallmatrix}\right)$ 的张量积。
+因子特征值 $1\pm q>0$，故每个非空主子矩阵正定。
+\end{block}
+\note{不要把 $d$ 与 $\sqrt d$ 混淆。正定保证每次线性求解唯一；此完整正定条款是源文论证。}
+\end{frame}
+% Manuscript: Section 2
+\begin{frame}{两次求解，永久删去两个点}
+初解的符号是 $(+,+,-,-,+)$。
+\[A_1=\{0,1,4\}.\]
+第二次解为
+\[w^{(1)}=\frac{(3192200,4564000,0,0,4564000)^T}{11018319}.\]
+归一化后
+\[p=\frac{(15961,22820,0,0,22820)^T}{61601}.\]
+点 $2,3$ 已经消失。第二次解是首次非负停止。
+\note{总质量为 $12320200/11018319>0$。零起始迭代编号 $k=1$ 表示第二次求解。}
+\end{frame}
+% Manuscript: Section 2
+\begin{frame}{给第 3 号点一点机会}
+令 $C=E(p)$，则
+\[\delta=C-(Zp)_3=\frac{1735461}{492808000}>0.\]
+把一部分比例给被删点：$p_\varepsilon=(1-\varepsilon)p+\varepsilon e_3$。
+\[E(p_\varepsilon)=C-2\varepsilon\delta+\varepsilon^2(1-C+2\delta).\]
+取 $\varepsilon=1/1000$，得到精确改善
+\[E(p)-E(p_\varepsilon)=\frac{1707687919}{246404000000000}>0.\]
+\note{一次项下降压过二次项代价。这个新分布非负且总和为 1，因而是真正可行的反例。}
+\end{frame}
+\section{最优性}
+% Manuscript: Section 3
+\begin{frame}{真正的最优性还检查已删点}
+\begin{block}{原论文命题 2；Bouafia 命题 3 的有限正定情形}
+若 $Z$ 对称正定，则 $p$ 最优当且仅当
+\[(Zp)_i=E(p)\quad(p_i>0),\qquad (Zp)_j\geq E(p)\quad(\text{所有 }j).\]
+\end{block}
+对任意可行 $r$，
+\[E(r)-E(p)=2(r-p)^TZp+(r-p)^TZ(r-p).\]
+两个项均非负；$r\ne p$ 时最后一项严格正。
+
+删除只检查了幸存点间的平衡。
+\note{必要性沿 $e_j-p$ 求单侧导数。正坐标上的等式来自以 $p_j$ 加权的平均。这里并未给出一个通用修复算法。}
+\end{frame}
+% Manuscript: Section 3
+\begin{frame}{唯一最优者让第 3 号点回来}
+原论文推论 3 给出
+\[p_*=\frac{(333299,456400,0,44499,456400)^T}{1290598}.\]
+第 $3$ 号点恢复严格正概率；第 $2$ 号点仍为零。
+\[E(p_*)=\frac{9232505841}{10324784000},\]
+\[Zp_*-E(p_*)\mathbf1=\left(0,0,\frac{3910959}{516239200},0,0\right)^T.\]
+正概率坐标等号、其余不等号：上一准则全部满足。
+\note{这是源文有理数计算与最优性准则的结论，不是公开 Lean 定理的陈述。}
+\end{frame}
+\section{欧氏扩展}
+% Manuscript: Section 4
+\begin{frame}{普通欧氏距离也会失败}
+Huntsman（2026，附录 G.3，定理 4）的八点在 $\mathbb R^4$。
+\begin{itemize}
+\item 原有反例最大化距离目标 $p^TDp$。
+\item 本文将坐标缩小 $1000$ 倍，使用 $Z_{ij}=e^{-D_{ij}/1000}$。
+\item 初次恰删去 $6,7$，第二次求解停止。
+\end{itemize}
+向第 $6$ 号点转移 $1/1000$ 概率后，
+\[\frac{57}{10^9}<E(p)-E(p')<\frac{59}{10^9}.\]
+这是原论文定理 4 的指数相似度扩展。
+\note{普通欧氏距离不是距离的平方。构型归功于 Huntsman；扩展与有限正尺度证书归功于本文作者。}
+\end{frame}
+% Manuscript: Section 4
+\begin{frame}{微小差值怎样成为严格证书？}
+\begin{itemize}
+\item 分母 $2^{160}$ 的有理数区间，每步向外舍入。
+\item 整数平方界包围距离；交错 Taylor 界包围指数。
+\item 区间消元包围两个解；正 Schur 枢轴证明正定。
+\end{itemize}
+\[0.996<E(p)<0.997,\]
+\[0.00003082<E(p)-(Zp)_6<0.00003084.\]
+代入同一个二次展开式，得到严格正的能量改善。
+\note{说明严格有理数界如何保证能量下降。欧氏扩展由论文证明；所引 Lean 定理陈述的是负型空间上的普遍正确性反驳。}
+\end{frame}
+% Manuscript: Section 4
+\begin{frame}{传递到所有充分小的正尺度}
+\[e^{-tD_{ij}}=1-tD_{ij}+O(t^2).\]
+原论文命题 5 要求：
+\begin{itemize}
+\item $D$ 在零和子空间上严格负定；
+\item 每次驻点求解的活跃坐标均非零，终点严格正；
+\item 已删点有严格距离边际 $(Du)_j>u^TDu$。
+\end{itemize}
+则小正尺度保留活跃集合序列及失败。
+
+推论 6 用严格区间界验证 Huntsman 构型满足这些条件。
+\note{归一化权重极限是 Roff--Willerton 及 Huntsman--Thomas--Ukawu 的先前工作。本文抽取严格符号与边际的后果。不能直接在 $t=0$ 求相似度矩阵的逆。}
+\end{frame}
+\section{尺度与范围}
+% Manuscript: Section 5
+\begin{frame}{极限最优，并不保证小正尺度最优}
+五点例子在每个 $0<c\leq\log(20/19)$ 都失败（推论 7）。
+\[q=e^{-c},\quad B=1+q^2+2q^4,\]
+\[(Zv)_3-1=-\frac{(1-q)^2(1+q)(1+q+q^2)}B<0.\]
+可是归一化 $v$ 趋于最优距离分布
+\[p_0=(1/4,3/8,0,0,3/8).\]
+严格边际缺口随尺度趋于零；传递命题需要严格假设。
+\note{零尺度这里指距离目标极限，不是在全 1 相似度矩阵上继续同一求逆过程。}
+\end{frame}
+% Manuscript: Section 5
+\begin{frame}{失败稳定，也能增加点数}
+原论文推论 8：
+\begin{itemize}
+\item 包含 $\log(20/19)$ 的某个正尺度开区间上失败。
+\item 每个 $n\geq5$，存在 $n$ 点负型反例。
+\item 每个 $n\geq8$，存在 $\mathbb R^{n-4}$ 中的欧氏反例。
+\end{itemize}
+添加远离的新点，使相似度趋于 $\operatorname{diag}(Z,I)$。
+严格符号与改善量通过连续性保留。
+
+没有证明五点最小，也没有证明通用修复算法。
+\note{二进制扩展使用互不相交的长坐标块；欧氏扩展使用新正交方向。结论是存在性，不是最小维数。}
+\end{frame}
+\section{证据与来源}
+% Manuscript: Verification paragraph; Section 1
+\begin{frame}{Lean 的精确陈述}
+\begin{bookresult}{universal-refutation}
+并非对每个非空有限负型空间都成立：算法有首次非负停止，且每个首次停止都有正总质量并返回全概率单纯形上的最优者。
+\end{bookresult}
+首次停止要求此前每个活跃集合非空、主矩阵可逆、且此前未停止。
+
+已验证的结果否定普遍正确性；完整的数值证书是另一个需要精确陈述的结果。
+\note{量词覆盖所有 $n>0$ 与所有相应度量。负型定义为平方根等距嵌入。证明的具体反例实际停止，且归一化总质量正。}
+\end{frame}
+% Manuscript: Sections 2--5; verification paragraph
+\begin{frame}{覆盖边界与共同任务}
+\begin{itemize}
+\item 精确 Lean 覆盖：普遍正确性命题的否定。
+\item 完整五点证书、唯一最优者、欧氏证书、尺度与点数推广：源文论证，逐项比较。
+\item 原论文的八个完整结论分别保留为形式化任务。
+\end{itemize}
+\href{https://github.com/the-omega-institute/trureturing-requests/issues/31}{完整五点任务}；其余任务见阅读版来源表。
+贡献者在自己的 fork 上工作，直接向上游 \texttt{dev} 提交聚焦 PR。
+\note{可参与形式化完整五点证书、最优性准则或欧氏扩展。普遍正确性反驳已有 Lean 证明；每个任务明确需要补充的陈述。}
+\end{frame}
+% Manuscript: References; Sections 1--5
+\begin{frame}{来源与带走的问题}
+\small
+\begin{itemize}
+\item Bouafia，arXiv:2605.03681v1，问题及树定理。
+\item Huntsman，arXiv:2509.19565v3，八点距离反例。
+\item Roff--Willerton，arXiv:2607.05349v1，定理 4.11：权重极限。
+\item Huntsman--Thomas--Ukawu，arXiv:2607.23354v1，式 (4)。
+\item Ma--Zhang，本论文第 2 版：五点例子与指数相似度扩展。
+\end{itemize}
+\normalsize
+\begin{block}{检查一个候选概率时}
+它只在幸存点之间平衡，还是也通过了每个已删点的边际检查？
+\end{block}
+\note{可以让听众回看第 3 号点的边际差。本文没有否定树情形，也没有对五点最小性作出结论。}
+\end{frame}
+\appendix
+% Manuscript: Proposition 5 proof, Section 4
+\begin{frame}{技术附录：避开奇异的零尺度矩阵}
+\[B(t)=\frac{\mathbf1\mathbf1^T-Z(t)}t,\qquad B(0)=D.\]
+\[\begin{pmatrix}B_A(t)&-\mathbf1\\\mathbf1^T&0\end{pmatrix}
+\begin{pmatrix}u_A(t)\\c_A(t)\end{pmatrix}
+=\begin{pmatrix}0\\1\end{pmatrix}.\]
+严格负定保证零尺度加边矩阵可逆。
+连续解保留严格符号，且
+\[Z_A(t)u_A(t)=(1-tc_A(t))\mathbf1.\]
+\note{若齐次解满足 $\mathbf1^Tv=0$，则 $v^TD_Av=0$ 迫使 $v=0$，再得乘子为零。对有限个活跃集合取共同的小尺度界。}
+\end{frame}
+% Manuscript: Exact public declaration and verification paragraph
+\FormalVerification
+\end{document}

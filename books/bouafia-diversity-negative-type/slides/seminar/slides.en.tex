@@ -1,0 +1,231 @@
+\documentclass{beamer}
+\input{tbook-deck}
+\title{Deletion and diversity: a counterexample}
+\author{Haobo Ma\inst{1} \and Wenlin Zhang\inst{1,2}}
+\institute{\inst{1} Chrono AI, Singapore\\\inst{2} National University of Singapore, Singapore}
+\date{2026-11-15}
+\begin{document}
+% Manuscript: Title and exact version 2
+\begin{frame}
+\titlepage
+\note{Explain version 2 of Ma and Zhang, retaining credit to Bouafia for the question and Huntsman for prior work.}
+\end{frame}
+% Manuscript: Overview
+\begin{frame}{Outline}
+\tableofcontents
+\note{Begin with proportions, then explain the improving direction the algorithm misses.}
+\end{frame}
+\section{Question and algorithm}
+% Manuscript: Section 1
+\begin{frame}{Choose proportions, not only points}
+Five songs have proportions $p_i\geq0$, $\sum_i p_i=1$.
+\begin{itemize}
+\item Similar songs with large proportions create repetition.
+\item A distance $d(i,j)$ gives similarity $Z_{ij}=e^{-d(i,j)}$.
+\item The mean similarity of two independent choices is
+\end{itemize}
+\[E(p)=\sum_{i,j}p_iZ_{ij}p_j=p^TZp.\]
+Maximizing diversity is equivalent to minimizing $E(p)$.
+\note{The playlist is motivation; actual points satisfy the metric axioms. Explain how probability $p_ip_j$ produces the quadratic objective.}
+\end{frame}
+% Manuscript: Section 1
+\begin{frame}{A plausible shortcut?}
+Start with the set $A$ of all points.
+\begin{enumerate}
+\item Solve $Z_Aw=\mathbf1$, extending by zero outside $A$.
+\item If a weight is negative, keep only strictly positive weights.
+\item At the first nonnegative solve, return $p=w/\sum_iw_i$.
+\end{enumerate}
+\begin{block}{Bouafia's question (2026, Section 4.1, p.18)}
+Does this work for all finite negative-type spaces? For ordinary Euclidean point sets?
+\end{block}
+\note{Use the stopping convention $w\geq0$ from the proof of Bouafia Theorem 4. The weighted-tree theorem retains its hypotheses.}
+\end{frame}
+\section{Five-point example}
+% Manuscript: Section 2
+\begin{frame}{Binary strings give exact arithmetic}
+\[
+\begin{array}{c|ccccc}
+0&0&0&0&0&0\\1&1&1&0&0&1\\2&0&0&1&0&1\\3&0&1&0&1&1\\4&0&0&1&1&1
+\end{array}
+\]
+$H_{ij}$ counts differing bits. Set $c=\log(20/19)$, $q=19/20$:
+\[d(i,j)=cH_{ij},\qquad Z_{ij}=q^{H_{ij}}.\]
+Every similarity is rational: no floating-point approximation.
+\note{Compare points 2 and 4: they differ in one position. Indices begin at zero.}
+\end{frame}
+% Manuscript: Section 2
+\begin{frame}{Why negative type and invertibility?}
+Binary coordinates satisfy $H_{ij}=\|b_i-b_j\|_2^2$.
+\[\|\sqrt c\,b_i-\sqrt c\,b_j\|_2=\sqrt{d(i,j)}.\]
+This is negative type: a Euclidean embedding of the square-root metric.
+\begin{block}{The manuscript's positive-definiteness argument}
+On all $32$ strings, the kernel is a tensor product of five copies of
+$\left(\begin{smallmatrix}1&q\\q&1\end{smallmatrix}\right)$.
+Eigenvalues $1\pm q>0$ imply every nonempty principal submatrix is positive definite.
+\end{block}
+\note{Distinguish $d$ from $\sqrt d$. Positive definiteness guarantees unique linear solves; the full positive-definiteness clause is a manuscript argument.}
+\end{frame}
+% Manuscript: Section 2
+\begin{frame}{Two solves permanently remove two points}
+The initial signs are $(+,+,-,-,+)$.
+\[A_1=\{0,1,4\}.\]
+The second solve gives
+\[w^{(1)}=\frac{(3192200,4564000,0,0,4564000)^T}{11018319}.\]
+Normalize to obtain
+\[p=\frac{(15961,22820,0,0,22820)^T}{61601}.\]
+Points $2,3$ are gone. This is the first nonnegative stop.
+\note{The mass is $12320200/11018319>0$. Zero-based iteration $k=1$ means the second solve.}
+\end{frame}
+% Manuscript: Section 2
+\begin{frame}{Give point 3 a little probability}
+Let $C=E(p)$. Then
+\[\delta=C-(Zp)_3=\frac{1735461}{492808000}>0.\]
+Transfer mass to the deleted point: $p_\varepsilon=(1-\varepsilon)p+\varepsilon e_3$.
+\[E(p_\varepsilon)=C-2\varepsilon\delta+\varepsilon^2(1-C+2\delta).\]
+At $\varepsilon=1/1000$, the exact improvement is
+\[E(p)-E(p_\varepsilon)=\frac{1707687919}{246404000000000}>0.\]
+\note{The linear decrease beats the quadratic cost. The new distribution is nonnegative with total mass 1, so this is a feasible improvement.}
+\end{frame}
+\section{Optimality}
+% Manuscript: Section 3
+\begin{frame}{True optimality also tests deleted points}
+\begin{block}{Manuscript Proposition 2; finite PD case of Bouafia Proposition 3}
+For symmetric positive-definite $Z$, optimality is equivalent to
+\[(Zp)_i=E(p)\quad(p_i>0),\qquad (Zp)_j\geq E(p)\quad(\text{all }j).\]
+\end{block}
+For any feasible $r$,
+\[E(r)-E(p)=2(r-p)^TZp+(r-p)^TZ(r-p).\]
+Both terms are nonnegative; the last is positive if $r\ne p$.
+
+Deletion checked balance among survivors only.
+\note{Necessity follows from one-sided derivatives along $e_j-p$. Equality on positive coordinates follows by taking the average with weights $p_j$. This does not establish a general repair algorithm.}
+\end{frame}
+% Manuscript: Section 3
+\begin{frame}{The unique optimum brings point 3 back}
+Manuscript Corollary 3 gives
+\[p_*=\frac{(333299,456400,0,44499,456400)^T}{1290598}.\]
+Point $3$ returns with positive mass; point $2$ stays absent.
+\[E(p_*)=\frac{9232505841}{10324784000},\]
+\[Zp_*-E(p_*)\mathbf1=\left(0,0,\frac{3910959}{516239200},0,0\right)^T.\]
+Equality on the support and the off-support inequality both hold.
+\note{This uses the manuscript rational calculation and optimality criterion; it is not the statement of the public Lean theorem.}
+\end{frame}
+\section{Euclidean extension}
+% Manuscript: Section 4
+\begin{frame}{Ordinary Euclidean distance also fails}
+Huntsman's eight points lie in $\mathbb R^4$ (2026, Appendix G.3, Theorem 4).
+\begin{itemize}
+\item The prior counterexample maximizes the distance objective $p^TDp$.
+\item This paper shrinks coordinates by $1000$ and uses $Z_{ij}=e^{-D_{ij}/1000}$.
+\item The first solve removes exactly $6,7$; the second stops.
+\end{itemize}
+Transfer $1/1000$ probability to point $6$:
+\[\frac{57}{10^9}<E(p)-E(p')<\frac{59}{10^9}.\]
+This is the exponential-similarity extension in manuscript Theorem 4.
+\note{Ordinary Euclidean distance is not squared distance. Credit Huntsman for the configuration, and the paper authors for the extension and finite positive-scale certificate.}
+\end{frame}
+% Manuscript: Section 4
+\begin{frame}{How can a tiny gap be certified?}
+\begin{itemize}
+\item Rational intervals of denominator $2^{160}$, rounded outward.
+\item Integer square bounds enclose distances; alternating Taylor bounds enclose exponentials.
+\item Interval elimination encloses solves; positive Schur pivots certify positive definiteness.
+\end{itemize}
+\[0.996<E(p)<0.997,\]
+\[0.00003082<E(p)-(Zp)_6<0.00003084.\]
+The same quadratic expansion gives a strict energy improvement.
+\note{Explain how strict rational bounds certify the energy decrease. This Euclidean extension is proved in the manuscript; the cited Lean theorem states the negative-type universal refutation.}
+\end{frame}
+% Manuscript: Section 4
+\begin{frame}{Transfer to all sufficiently small scales}
+\[e^{-tD_{ij}}=1-tD_{ij}+O(t^2).\]
+Manuscript Proposition 5 requires:
+\begin{itemize}
+\item strict negative definiteness on the zero-sum subspace;
+\item no zero active coordinates in any stationary solve, and a positive terminal probability;
+\item a strict deleted marginal $(Du)_j>u^TDu$.
+\end{itemize}
+Small positive scales then preserve the trajectory and failure.
+
+Corollary 6 verifies these hypotheses for Huntsman's configuration.
+\note{The normalized-weighting limit is prior work of Roff--Willerton and Huntsman--Thomas--Ukawu. This paper draws the strict-sign and marginal consequence. The similarity matrix cannot simply be inverted at $t=0$.}
+\end{frame}
+\section{Scale and scope}
+% Manuscript: Section 5
+\begin{frame}{An optimal limit need not give optimal positive scales}
+The five-point example fails at every $0<c\leq\log(20/19)$ (Corollary 7).
+\[q=e^{-c},\quad B=1+q^2+2q^4,\]
+\[(Zv)_3-1=-\frac{(1-q)^2(1+q)(1+q+q^2)}B<0.\]
+Yet normalized $v$ converges to the optimal distance distribution
+\[p_0=(1/4,3/8,0,0,3/8).\]
+The strict deficit vanishes in the limit; strict transfer hypotheses matter.
+\note{Zero scale means the distance-objective limit, not continuing the same inverse algorithm on the all-ones similarity matrix.}
+\end{frame}
+% Manuscript: Section 5
+\begin{frame}{Failure is robust and extends in cardinality}
+Manuscript Corollary 8:
+\begin{itemize}
+\item Failure on an open positive-scale interval containing $\log(20/19)$.
+\item An $n$-point negative-type counterexample for each $n\geq5$.
+\item A Euclidean example in $\mathbb R^{n-4}$ for each $n\geq8$.
+\end{itemize}
+Add distant points so similarities approach $\operatorname{diag}(Z,I)$.
+Continuity preserves strict signs and the improving marginal.
+
+No five-point minimality or general repair theorem is claimed.
+\note{The binary extension uses disjoint long coordinate blocks; the Euclidean extension uses new orthogonal directions. These are existence statements, not minimum-dimension claims.}
+\end{frame}
+\section{Evidence and sources}
+% Manuscript: Verification paragraph; Section 1
+\begin{frame}{The exact Lean statement}
+\begin{bookresult}{universal-refutation}
+It is false that every nonempty finite negative-type space has a first nonnegative stop, and that every first stop has positive mass and returns a global simplex optimum.
+\end{bookresult}
+A first stop requires nonempty active sets, genuine principal inverses, and no earlier stop.
+
+The checked result rules out universal correctness; the full numerical certificate is a separate statement.
+\note{The quantifiers range over all $n>0$ and all such metrics. Negative type means a square-root isometric embedding. The concrete counterexample actually stops with positive mass.}
+\end{frame}
+% Manuscript: Sections 2--5; verification paragraph
+\begin{frame}{Coverage boundaries and shared work}
+\begin{itemize}
+\item Exact Lean coverage: negation of universal correctness.
+\item Full five-point certificate, optimizer, Euclidean certificate, scale and cardinality extensions: manuscript arguments, compared separately.
+\item The eight complete manuscript results remain separate formalization tasks.
+\end{itemize}
+\href{https://github.com/the-omega-institute/trureturing-requests/issues/31}{Full five-point request}; other shared requests appear in the reading.
+Contribute in your own fork with a focused PR directly to upstream \texttt{dev}.
+\note{Contributors can formalize the full five-point certificate, the optimality criterion, or the Euclidean extension. The universal-correctness refutation already has a Lean proof; each task specifies the additional statement still needed.}
+\end{frame}
+% Manuscript: References; Sections 1--5
+\begin{frame}{Sources and a question to take away}
+\small
+\begin{itemize}
+\item Bouafia, arXiv:2605.03681v1: question and tree theorem.
+\item Huntsman, arXiv:2509.19565v3: eight-point distance example.
+\item Roff--Willerton, arXiv:2607.05349v1, Theorem 4.11: weighting limit.
+\item Huntsman--Thomas--Ukawu, arXiv:2607.23354v1, equation (4).
+\item Ma--Zhang, this paper, version 2: five points and the exponential-similarity extension.
+\end{itemize}
+\normalsize
+\begin{block}{When testing a candidate probability}
+Is it balanced only among survivors, or does it also pass the marginal test at every deleted point?
+\end{block}
+\note{Invite the audience to revisit the marginal deficit at point 3. The tree theorem and the question of five-point minimality retain their stated boundaries.}
+\end{frame}
+\appendix
+% Manuscript: Proposition 5 proof, Section 4
+\begin{frame}{Technical appendix: avoid the singular zero-scale kernel}
+\[B(t)=\frac{\mathbf1\mathbf1^T-Z(t)}t,\qquad B(0)=D.\]
+\[\begin{pmatrix}B_A(t)&-\mathbf1\\\mathbf1^T&0\end{pmatrix}
+\begin{pmatrix}u_A(t)\\c_A(t)\end{pmatrix}
+=\begin{pmatrix}0\\1\end{pmatrix}.\]
+Strict negative definiteness makes the bordered matrix invertible at zero.
+Continuous solutions preserve strict signs, with
+\[Z_A(t)u_A(t)=(1-tc_A(t))\mathbf1.\]
+\note{A homogeneous solution has $\mathbf1^Tv=0$; strict negativity makes $v^TD_Av=0$ force $v=0$, then the multiplier vanishes. Use a common small-scale bound over finitely many active sets.}
+\end{frame}
+% Manuscript: Exact public declaration and verification paragraph
+\FormalVerification
+\end{document}

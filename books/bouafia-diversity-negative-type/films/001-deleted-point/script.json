@@ -1,0 +1,183 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "say": {
+    "Lean": "Leen"
+  },
+  "music": {
+    "bpm": 76,
+    "progression": "d-minor"
+  },
+  "scenes": [
+    {
+      "id": "question",
+      "name": "AVERAGE SIMILARITY",
+      "lead": 0.6,
+      "tail": 0.8,
+      "music": [
+        0.35,
+        0.14,
+        0.08,
+        0.0,
+        0.0
+      ],
+      "lines": [
+        [
+          "Imagine a playlist: choose each song with some probability, then draw two songs independently.",
+          "想象一张歌单：按各自的概率，独立抽取两首歌。"
+        ],
+        [
+          "We want low average similarity. For mathematical points, similarity is the exponential of minus distance.",
+          "我们希望平均相似度低。对数学中的点，相似度取距离的负指数。"
+        ],
+        [
+          "The energy sums each pair’s similarity times its two probabilities. Minimizing energy maximizes diversity.",
+          "能量把每对点的相似度乘以两个概率，再求和。能量越小，多样性越大。"
+        ],
+        [
+          "Bouafia asked whether repeatedly deleting negative weights always finds the best distribution.",
+          "Bouafia 问：反复删除负权重的算法，总能找到最优分布吗？"
+        ]
+      ]
+    },
+    {
+      "id": "bits",
+      "name": "FIVE BINARY POINTS",
+      "lead": 0.6,
+      "tail": 0.8,
+      "music": [
+        0.35,
+        0.14,
+        0.08,
+        0.0,
+        0.0
+      ],
+      "lines": [
+        [
+          "Take these five binary strings. Count differing bits to measure their distance.",
+          "取这五个二进制串，以不同位的数量作为距离。"
+        ],
+        [
+          "Scale that count by log of twenty over nineteen. Similarities become rational powers of nineteen twentieths.",
+          "再把距离乘以 log(20/19)，相似度就成了 19/20 的整数次幂，都是有理数。"
+        ],
+        [
+          "Square-root distances are Euclidean distances between scaled binary vectors. This is a negative-type metric.",
+          "开平方后的距离，正是缩放后二进制向量间的欧氏距离。这就构成负型度量。"
+        ]
+      ]
+    },
+    {
+      "id": "deletion",
+      "name": "TWO SOLVES",
+      "lead": 0.6,
+      "tail": 0.8,
+      "music": [
+        0.35,
+        0.14,
+        0.08,
+        0.0,
+        0.0
+      ],
+      "lines": [
+        [
+          "Solve the similarity matrix times the weights equals the all-ones vector.",
+          "先解线性方程：相似度矩阵乘权重，等于全 1 向量。"
+        ],
+        [
+          "The first signs are positive, positive, negative, negative, positive. Delete points two and three together.",
+          "首次符号依次是正、正、负、负、正，于是同时删去第 2、3 号点。"
+        ],
+        [
+          "Solve again on the three survivors. All weights are positive. Normalize them to get this probability.",
+          "在三个幸存点上再解一次，权重全正。归一化后，得到这个概率分布。"
+        ]
+      ]
+    },
+    {
+      "id": "returning",
+      "name": "RETURN ONE THOUSANDTH",
+      "lead": 0.6,
+      "tail": 0.8,
+      "music": [
+        0.35,
+        0.14,
+        0.08,
+        0.0,
+        0.0
+      ],
+      "lines": [
+        [
+          "Surviving points have average similarity equal to the current energy. But deleted point three has a lower value.",
+          "幸存点与当前分布的平均相似度，都等于当前能量；被删的第 3 号点却更低。"
+        ],
+        [
+          "Move one thousandth of the probability, proportionally from the survivors, to point three.",
+          "从幸存点按比例取出千分之一的概率，全部交给第 3 号点。"
+        ],
+        [
+          "Expanding the quadratic gives a linear improvement and a smaller quadratic cost. The exact energy decrease is positive.",
+          "展开二次式，一次项带来的下降胜过二次项的代价。精确能量差严格为正。"
+        ],
+        [
+          "So this deletion output is not globally optimal. A negative initial weight did not justify permanent exclusion.",
+          "因此，删除算法的输出并非全局最优。最初的负权重，不能证明永久排除合理。"
+        ]
+      ]
+    },
+    {
+      "id": "lesson",
+      "name": "CHECK THE DELETED POINTS",
+      "lead": 0.6,
+      "tail": 0.8,
+      "music": [
+        0.35,
+        0.14,
+        0.08,
+        0.0,
+        0.0
+      ],
+      "lines": [
+        [
+          "For a symmetric positive-definite similarity matrix, an optimum must also pass a test at every deleted point.",
+          "对称正定的相似度矩阵下，最优分布还必须通过每个被删点上的检查。"
+        ],
+        [
+          "Its average similarity to the distribution must be at least the energy. Point three fails that test.",
+          "每个被删点与当前分布的平均相似度，必须不低于能量。第 3 号点未通过。"
+        ],
+        [
+          "This does not contradict Bouafia’s weighted-tree theorem, or establish that five points are minimal.",
+          "这不推翻 Bouafia 的加权树定理，也没有证明五点反例是最小的。"
+        ]
+      ]
+    },
+    {
+      "id": "credit",
+      "name": "SCOPE AND SOURCES",
+      "lead": 0.6,
+      "tail": 0.8,
+      "music": [
+        0.35,
+        0.14,
+        0.08,
+        0.0,
+        0.0
+      ],
+      "lines": [
+        [
+          "Ma and Zhang give the five-point example. Their Euclidean extension uses Huntsman’s earlier eight-point distance-objective counterexample.",
+          "Haobo Ma 与 Wenlin Zhang给出五点例子；欧氏扩展采用 Huntsman 已有的八点距离目标反例。"
+        ],
+        [
+          "The cited Lean theorem refutes universal correctness on nonempty finite negative-type metrics, including first stopping, positive normalization, and global optimality.",
+          "所引 Lean 定理反驳非空有限负型度量上的普遍正确性命题，其中包含首次停止、正归一化质量与全局最优性。"
+        ],
+        [
+          "The full certificate, optimizer formula, and Euclidean extension remain manuscript arguments. Remember to check whether a deleted point can improve the answer.",
+          "完整证书、最优者公式与欧氏扩展仍属源文论证。请记住：还要检查被删点能否改善答案。"
+        ]
+      ]
+    }
+  ]
+}

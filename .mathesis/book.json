@@ -1,0 +1,110 @@
+{
+  "book": "bouafia-diversity-negative-type",
+  "pending_claims": [],
+  "results": {
+    "five-point": {
+      "claim": "collected:bouafia-diversity-negative-type:2:s1",
+      "gids": [],
+      "comparison_verdict": "variant",
+      "compared_public_gid": "D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation.result",
+      "comparison_commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+      "formalization_request": {
+        "label": "Theorem 1 (Section 2) — Full five-point scaled-Hamming certificate",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/31"
+      }
+    },
+    "optimality": {
+      "claim": "collected:bouafia-diversity-negative-type:2:s2",
+      "gids": [],
+      "comparison_verdict": "none",
+      "compared_public_gid": null,
+      "comparison_commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+      "formalization_request": {
+        "label": "Proposition 2 (Section 3) — Positive-definite simplex optimality criterion",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/32"
+      }
+    },
+    "optimizer": {
+      "claim": "collected:bouafia-diversity-negative-type:2:s3",
+      "gids": [],
+      "comparison_verdict": "none",
+      "compared_public_gid": null,
+      "comparison_commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+      "formalization_request": {
+        "label": "Corollary 3 (Section 3) — Unique optimizer restoring a deleted point",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/33"
+      }
+    },
+    "euclidean": {
+      "claim": "collected:bouafia-diversity-negative-type:2:s4",
+      "gids": [],
+      "comparison_verdict": "none",
+      "compared_public_gid": null,
+      "comparison_commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+      "formalization_request": {
+        "label": "Theorem 4 (Section 4) — Eight-point Euclidean exponential-similarity failure",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/34"
+      }
+    },
+    "transfer": {
+      "claim": "collected:bouafia-diversity-negative-type:2:s5",
+      "gids": [],
+      "comparison_verdict": "none",
+      "compared_public_gid": null,
+      "comparison_commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+      "formalization_request": {
+        "label": "Proposition 5 (Section 4) — Strict-sign small-scale transfer of deletion failure",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/35"
+      }
+    },
+    "smallscale": {
+      "claim": "collected:bouafia-diversity-negative-type:2:s6",
+      "gids": [],
+      "comparison_verdict": "none",
+      "compared_public_gid": null,
+      "comparison_commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+      "formalization_request": {
+        "label": "Corollary 6 (Section 4) — Huntsman configuration at all sufficiently small scales",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/36"
+      }
+    },
+    "scale-family": {
+      "claim": "collected:bouafia-diversity-negative-type:2:s7",
+      "gids": [],
+      "comparison_verdict": "none",
+      "compared_public_gid": null,
+      "comparison_commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+      "formalization_request": {
+        "label": "Corollary 7 (Section 5) — Hamming positive-scale failure with optimal zero-scale limit",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/37"
+      }
+    },
+    "robustness": {
+      "claim": "collected:bouafia-diversity-negative-type:2:s8",
+      "gids": [],
+      "comparison_verdict": "none",
+      "compared_public_gid": null,
+      "comparison_commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+      "formalization_request": {
+        "label": "Corollary 8 (Section 5) — Robustness and arbitrary-cardinality deletion failures",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/38"
+      }
+    },
+    "universal-refutation": {
+      "claim": "collected:bouafia-diversity-negative-type:2:s1",
+      "gids": [
+        "D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation.result"
+      ],
+      "comparison_verdict": "same",
+      "compared_public_gid": "D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation.result",
+      "comparison_commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8"
+    }
+  },
+  "stage": "complete",
+  "titles": {
+    "en": "Negative answers to Bouafia's Open problem (arXiv:2605.03681v1, Section 4.1, p. 18): a five-point example and an exponential-similarity extension of Huntsman (2026)",
+    "zh": "Negative answers to Bouafia's Open problem (arXiv:2605.03681v1, Section 4.1, p. 18): a five-point example and an exponential-similarity extension of Huntsman (2026)"
+  },
+  "version": 2,
+  "work": "bouafia-diversity-negative-type"
+}
