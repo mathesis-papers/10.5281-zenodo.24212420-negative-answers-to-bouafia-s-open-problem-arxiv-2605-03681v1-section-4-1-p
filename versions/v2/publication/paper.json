@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 102360,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "c9e99e4e9e7983fadddb3c185102244da74c97c8633265e42da43973f4f30ed9",
+      "sha256": "c9e99e4e9e7983fadddb3c185102244da74c97c8633265e42da43973f4f30ed9"
+    },
+    "source": {
+      "bytes": 122736,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "9d497ce78b9b00a1fd94d95b5ce5f312b9075298be6dfa034411e03c7104d907",
+      "sha256": "9d497ce78b9b00a1fd94d95b5ce5f312b9075298be6dfa034411e03c7104d907"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "An exponential-similarity extension of Huntsman's (2026, Appendix G.3, Theorem 4) distance-objective counterexample, together with an exact five-point example, answers both parts of Bouafia's Open problem in Magnitude and diversity of trees, arXiv:2605.03681v1, Section 4.1, page 18, negatively. Irreversible negative-weight deletion can fail even on eight points in R^4 with ordinary Euclidean distance. Rational outward bounds certify this at scale 1/1000 for Huntsman's integer coordinates. The separate five-point scaled-Hamming example has a rational similarity matrix and an exact energy decrease; its unique optimizer restores a point deleted by the first solve. We also prove small-scale persistence and negative-type examples of every cardinality at least five.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": "10.5281/zenodo.24212420",
+    "current_version": 2,
+    "doi": "10.5281/zenodo.24212421",
+    "kind": "note",
+    "lean_source": {
+      "revision": "e277c80d045570daf43bd03b4e313f7ce457b4e2",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/e277c80d045570daf43bd03b4e313f7ce457b4e2/D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 102360,
+      "sha256": "c9e99e4e9e7983fadddb3c185102244da74c97c8633265e42da43973f4f30ed9",
+      "url": "/api/v1/collected-papers/bouafia-diversity-negative-type/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-14T17:30:20.758024040Z",
+    "record": "bouafia-diversity-negative-type",
+    "repository_name": "bouafia-diversity-negative-type",
+    "source": {
+      "bytes": 122736,
+      "sha256": "9d497ce78b9b00a1fd94d95b5ce5f312b9075298be6dfa034411e03c7104d907",
+      "url": "/api/v1/collected-papers/bouafia-diversity-negative-type/files/source?version=2"
+    },
+    "title": "Negative answers to Bouafia's Open problem (arXiv:2605.03681v1, Section 4.1, p. 18): a five-point example and an exponential-similarity extension of Huntsman (2026)",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-11-14T17:30:20.758024040Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "bouafia-diversity-negative-type"
+  }
+}
