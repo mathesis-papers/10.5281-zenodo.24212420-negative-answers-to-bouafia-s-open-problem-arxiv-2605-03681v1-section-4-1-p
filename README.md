@@ -36,15 +36,15 @@ Mathesis aggregates paper targets and existing shared requests in one task pool 
 
 ## Reading and materials
 
-[Paper site](https://papers.trureturing.org/bouafia-diversity-negative-type/) · [Frozen PDF](paper.pdf) · [Citation](CITATION.cff)
+[Paper site](https://papers.trureturing.org/10.5281-zenodo.24212420-negative-answers-to-bouafia-s-open-problem-arxiv-2605-03681v1-section-4-1-p/) · [Frozen PDF](paper.pdf) · [Citation](CITATION.cff)
 
-[中文阅读](https://papers.trureturing.org/bouafia-diversity-negative-type/bouafia-diversity-negative-type/zh/) · [Read in English](https://papers.trureturing.org/bouafia-diversity-negative-type/bouafia-diversity-negative-type/en/)
+[中文阅读](https://papers.trureturing.org/10.5281-zenodo.24212420-negative-answers-to-bouafia-s-open-problem-arxiv-2605-03681v1-section-4-1-p/bouafia-diversity-negative-type/zh/) · [Read in English](https://papers.trureturing.org/10.5281-zenodo.24212420-negative-answers-to-bouafia-s-open-problem-arxiv-2605-03681v1-section-4-1-p/bouafia-diversity-negative-type/en/)
 
 [Proof contributions · 证明贡献](docs/layer-mathesis/CONTRIBUTE.md) · [Mathesis task pool · 总任务榜](https://mathesis-omega-research.apps.chrono-ai.fun/formalizations?view=list)
 
-[Slides](https://papers.trureturing.org/bouafia-diversity-negative-type/bouafia-diversity-negative-type/slides/) ([sources](books/bouafia-diversity-negative-type/slides/)) · [Videos](https://papers.trureturing.org/bouafia-diversity-negative-type/bouafia-diversity-negative-type/films/) ([sources](books/bouafia-diversity-negative-type/films/))
+[Slides](https://papers.trureturing.org/10.5281-zenodo.24212420-negative-answers-to-bouafia-s-open-problem-arxiv-2605-03681v1-section-4-1-p/bouafia-diversity-negative-type/slides/) ([sources](books/bouafia-diversity-negative-type/slides/)) · [Videos](https://papers.trureturing.org/10.5281-zenodo.24212420-negative-answers-to-bouafia-s-open-problem-arxiv-2605-03681v1-section-4-1-p/bouafia-diversity-negative-type/films/) ([sources](books/bouafia-diversity-negative-type/films/))
 
-These are publication routes; available built materials are inventoried in [mathesis-materials.json](https://papers.trureturing.org/bouafia-diversity-negative-type/mathesis-materials.json).
+These are publication routes; available built materials are inventoried in [mathesis-materials.json](https://papers.trureturing.org/10.5281-zenodo.24212420-negative-answers-to-bouafia-s-open-problem-arxiv-2605-03681v1-section-4-1-p/mathesis-materials.json).
 
 ## Book and formalization
 

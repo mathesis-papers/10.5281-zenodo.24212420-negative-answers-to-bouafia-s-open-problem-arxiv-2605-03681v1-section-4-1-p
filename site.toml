@@ -1,6 +1,6 @@
 [site]
 repo = "mathesis-papers/bouafia-diversity-negative-type"
-base_url = "https://papers.trureturing.org/bouafia-diversity-negative-type/"
+base_url = "https://papers.trureturing.org/10.5281-zenodo.24212420-negative-answers-to-bouafia-s-open-problem-arxiv-2605-03681v1-section-4-1-p/"
 post_build = ["bash", "-c", '''if [ -f docs/layer-mathesis/mathesis ]; then exec bash docs/layer-mathesis/mathesis site; else printf '%s\n' 'Mathesis post-build skipped: layer launcher is absent from repository being built'; fi''']
 languages = ["zh", "en"]
 [site.title]
