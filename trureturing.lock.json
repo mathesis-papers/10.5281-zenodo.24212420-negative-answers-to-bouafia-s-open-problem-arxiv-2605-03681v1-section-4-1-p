@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
-  "pinned_at": "2026-11-08T12:32:04Z",
+  "commit": "bf60f05f80caedc58ddd28a2145dc228d46ae2b1",
+  "pinned_at": "2026-12-08T06:46:43Z",
   "declarations": {
     "D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation.result": {
       "module": "D5/S3/Geometry/BouafiaNegativeTypeDiversityDeletionRefutation",
